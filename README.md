@@ -84,7 +84,7 @@ Architecture diagram: [triage-bridge pipeline](docs/triage-bridge-architecture.s
 
 ## How to contribute
 
-Read `AGENTS.md` first — it is the authoritative rule set for AI agents and humans alike. Then pick one task from `TASKS.md`, announce it, and implement it to its acceptance criteria.
+Read `AGENTS.md` (rules) and `CONTRIBUTING.md` (workflow). Pick one task from `TASKS.md`, announce it, and implement it to its acceptance criteria.
 
 **Safety:** only use synthetic or public sample data. Never commit real scan output containing internal hostnames or credentials. Never scan systems you don't own.
 
