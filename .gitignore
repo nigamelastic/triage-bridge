@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS/editor
+.DS_Store
+*.swp
+*.swo
+
+# triage-bridge local data
+.triage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local scratch
+/tmp/
