@@ -1,0 +1,47 @@
+# triage-bridge default configuration (SPEC §6, §7)
+schema_version = "1.0"
+
+[normalize]
+# Confidence by severity source
+confidence_cvss = 0.95
+confidence_mapped = 0.7
+confidence_unscored = 0.3
+
+[normalize.mapping]
+critical = "critical"
+high = "high"
+severe = "high"
+medium = "medium"
+moderate = "medium"
+low = "low"
+minor = "low"
+info = "info"
+informational = "info"
+unknown = "info"
+
+[prioritize.weights]
+severity_critical = 4
+severity_high = 3
+severity_medium = 2
+severity_low = 1
+severity_info = 0
+
+exposure_internet = 2
+exposure_internal = 1
+exposure_unknown = 0
+
+exploit_public = 2
+exploit_known = 1
+exploit_unknown = 0
+exploit_none = 0
+
+effort_low = 0
+effort_medium = 1
+effort_high = 2
+
+# Formula multipliers (SPEC §7)
+severity_multiplier = 4
+exposure_multiplier = 3
+exploitability_multiplier = 2
+confidence_multiplier = 2
+effort_multiplier = 1

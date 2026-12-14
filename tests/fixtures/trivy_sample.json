@@ -1,0 +1,23 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "example-image:latest",
+  "Results": [
+    {
+      "Target": "example-image:latest (alpine 3.19)",
+      "Type": "alpine",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-2222",
+          "PkgName": "musl",
+          "InstalledVersion": "1.2.4-r1",
+          "FixedVersion": "1.2.4-r2",
+          "Severity": "HIGH",
+          "Title": "Example musl issue",
+          "Description": "Example vulnerability for testing.",
+          "PrimaryURL": "https://example.org/cve-2026-2222",
+          "References": ["https://example.org/cve-2026-2222"]
+        }
+      ]
+    }
+  ]
+}

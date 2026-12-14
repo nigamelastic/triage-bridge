@@ -1,0 +1,4 @@
+{"template-id":"cve-2026-12345","matched-at":"https://192.0.2.10/login","info":{"name":"Example CVE","severity":"high","description":"Example issue for testing.","classification":{"cvss-score":7.5},"reference":["https://example.org/advisory"]},"curl-command":"curl -H 'Authorization: Bearer SECRET_TOKEN_123456' https://192.0.2.10/login"}
+{"template-id":"exposed-panel","matched-at":"https://192.0.2.10/admin","info":{"name":"Exposed Admin Panel","severity":"medium","description":"Admin panel exposed."}}
+{"template-id":"info-leak","matched-at":"https://192.0.2.10/.git/config","info":{"name":"Git Config Exposed","severity":"low","description":"Git config may be exposed."}}
+{this is not json

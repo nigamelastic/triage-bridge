@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "source": {"path": "package-lock.json", "type": "lockfile"},
+      "packages": [
+        {
+          "package": {"name": "openssl", "version": "1.1.1t", "ecosystem": "Alpine", "purl": "pkg:alpine/openssl@1.1.1t"},
+          "vulnerabilities": [
+            {
+              "id": "OSV-2026-0001",
+              "summary": "Example OpenSSL issue for testing.",
+              "severity": [{"type": "CVSS_V3", "score": 7.5}],
+              "aliases": ["CVE-2026-1111"],
+              "references": [{"type": "ADVISORY", "url": "https://example.org/osv/1"}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

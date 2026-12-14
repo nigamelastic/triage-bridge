@@ -47,29 +47,38 @@ The software is free; the expertise to turn output into a decision is not. `tria
 
 ---
 
-## Planned CLI
+## Quickstart
 
 ```bash
-# First run: establish a baseline
-triage-bridge scan-results/ --out report.md --history .triage/history.db
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
 
-# Later runs: see what's new and what got fixed
-triage-bridge scan-results/ --out report.md --history .triage/history.db --diff
+# Scan local scanner output files/directories and write a Markdown report
+python -m triage_bridge scan tests/fixtures --out report.md --allow-absolute
+
+# Keep history and show new/fixed/unchanged on the next run
+python -m triage_bridge scan tests/fixtures --history .triage/history.db --diff --out report.md --allow-absolute
 
 # Machine-readable output
-triage-bridge scan-results/ --format sarif --out results.sarif
+python -m triage_bridge scan tests/fixtures --format sarif --out results.sarif --allow-absolute
 
-# Show how a severity was decided
-triage-bridge explain CVE-2026-12345
+# Explain how a finding was scored (use an ID from JSON output)
+python -m triage_bridge explain <finding-id-prefix> tests/fixtures --allow-absolute
 ```
+
+Notes:
+- Runs offline by default. No scanning, no exploitation, no network calls.
+- Use `--allow-absolute` only when you intentionally pass paths outside the current working directory.
 
 ---
 
 ## Project status
 
-**Status: specification complete — implementation not started.**
+**Status: MVP implemented (offline CLI + parsers + normalization + ranking + history + reports).**
 
-All milestones and assignable task cards are in `ROADMAP.md` and `TASKS.md`. Start with `T-01`.
+See `SPEC.md`, `ROADMAP.md`, and `TASKS.md` for scope and remaining polish.
+
+Architecture diagram: [triage-bridge pipeline](docs/triage-bridge-architecture.svg)
 
 ---
 

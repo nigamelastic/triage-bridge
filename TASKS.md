@@ -46,7 +46,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-03 — Nmap XML parser `[planned]`
+## T-03 — Nmap XML parser `[review]`
 
 **Steps**
 1. Parse `-oX` XML safely with `xml.etree.ElementTree`; reject DTD/entity declarations (use `defusedxml` if added, justify dependency).
@@ -64,7 +64,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-04 — Nuclei JSONL parser `[planned]`
+## T-04 — Nuclei JSONL parser `[review]`
 
 **Steps**
 1. Read line-delimited JSON; skip blank/malformed lines with counted warnings.
@@ -81,7 +81,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-05 — ZAP JSON parser `[planned]`
+## T-05 — ZAP JSON parser `[review]`
 
 **Steps**
 1. Parse ZAP JSON report format (`@version`, `site[].alerts[]`).
@@ -98,7 +98,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-06 — OSV-Scanner JSON and SARIF parsers `[planned]`
+## T-06 — OSV-Scanner JSON and SARIF parsers `[review]`
 
 **Steps**
 1. `parsers/osv.py`: handle `results[].packages[].vulnerabilities[]`, map `id`, `summary`, `severity[]` CVSS vectors, `package.name` into `asset`, with `affected[package]` PURL where available.
@@ -115,7 +115,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-07 — Grype and Trivy JSON parsers `[planned]`
+## T-07 — Grype and Trivy JSON parsers `[review]`
 
 **Steps**
 1. `parsers/grype.py`: `matches[]` → vulnerability id, severity, artifact name/version, fix availability in remediation steps.
@@ -132,7 +132,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-08 — Severity normalizer and confidence `[planned]`
+## T-08 — Severity normalizer and confidence `[review]`
 
 **Steps**
 1. Implement SPEC §6 exactly, with the mapping table in `config.toml`.
@@ -150,7 +150,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-09 — Prioritization engine `[planned]`
+## T-09 — Prioritization engine `[review]`
 
 **Steps**
 1. Implement SPEC §7 formula; read weights from `config.toml`.
@@ -167,7 +167,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-10 — History store and diff `[planned]`
+## T-10 — History store and diff `[review]`
 
 **Steps**
 1. SQLite schema: `runs(id, started_at, config_hash)`, `findings(run_id, finding_id, data_json, status)`.
@@ -184,7 +184,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-11 — Reporters `[planned]`
+## T-11 — Reporters `[review]`
 
 **Steps**
 1. `reports/markdown.py`: title, summary counts, top-10 table, per-finding "what it means" / "what to do", score breakdown, diff section if available, visible "triage aid, not a risk model" notice.
@@ -202,7 +202,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-12 — CLI wiring and end-to-end smoke test `[planned]`
+## T-12 — CLI wiring and end-to-end smoke test `[review]`
 
 **Steps**
 1. `cli.py` with all commands and flags from SPEC §8, including exit codes.

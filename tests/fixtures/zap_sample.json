@@ -1,0 +1,32 @@
+{
+  "@version": "2.14.0",
+  "site": [
+    {
+      "@name": "https://example.test",
+      "@host": "example.test",
+      "@port": "443",
+      "alerts": [
+        {
+          "pluginid": "10021",
+          "alert": "X-Content-Type-Options Header Missing",
+          "riskcode": "1",
+          "confidence": "2",
+          "desc": "The Anti-MIME-Sniffing header is not set.",
+          "solution": "Set the X-Content-Type-Options header to 'nosniff'.",
+          "reference": "https://example.org/zap/help",
+          "instances": [{"uri": "https://example.test/", "method": "GET"}]
+        },
+        {
+          "pluginid": "10038",
+          "alert": "Content Security Policy Not Set",
+          "riskcode": "2",
+          "confidence": "3",
+          "desc": "CSP header is missing.",
+          "solution": "Configure a Content Security Policy header.",
+          "reference": "https://example.org/csp",
+          "instances": [{"uri": "https://example.test/app", "method": "GET"}]
+        }
+      ]
+    }
+  ]
+}
