@@ -26,7 +26,7 @@ Each card is self-contained. Claim **one** card, implement it, run its checks, t
 
 ---
 
-## T-02 — Finding schema and redaction helpers `[planned]`
+## T-02 — Finding schema and redaction helpers `[review]`
 
 **Goal:** implement the data contract in SPEC §5.
 
