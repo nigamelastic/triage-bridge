@@ -63,12 +63,15 @@ def _validate_path(path: Path, *, allow_absolute: bool, label: str) -> Path:
     return resolved
 
 
+_SUPPORTED_EXTENSIONS = {".json", ".jsonl", ".xml", ".sarif"}
+
+
 def _collect_inputs(inputs: list[Path]) -> list[Path]:
     files: list[Path] = []
     for inp in inputs:
         if inp.is_dir():
             for child in sorted(inp.rglob("*")):
-                if child.is_file():
+                if child.is_file() and child.suffix.lower() in _SUPPORTED_EXTENSIONS:
                     files.append(child)
         elif inp.is_file():
             files.append(inp)
