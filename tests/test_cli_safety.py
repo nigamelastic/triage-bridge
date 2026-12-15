@@ -23,3 +23,13 @@ def test_config_error_exit_code(tmp_path: Path) -> None:
         ["scan", str(tmp_path), "--config", str(bad), "--allow-absolute"],
     )
     assert result.exit_code == 2
+
+
+def test_explain_matches_tool_finding_id(tmp_path: Path) -> None:
+    fixtures = Path(__file__).parent / "fixtures"
+    result = runner.invoke(
+        app,
+        ["explain", "CVE-2026-2222", str(fixtures / "trivy_sample.json"), "--allow-absolute"],
+    )
+    assert result.exit_code == 0
+    assert "CVE-2026-2222" in result.output

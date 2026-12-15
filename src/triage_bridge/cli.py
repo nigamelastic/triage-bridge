@@ -198,13 +198,19 @@ def explain_cmd(
         raise typer.Exit(code=2)
     findings = _load_findings(inputs, allow_absolute=allow_absolute)
     findings = [apply_normalization(f, config=cfg) for f in findings]
-    matches = [f for f in findings if f.id == finding_id or f.id.startswith(finding_id)]
+    matches = [
+        f
+        for f in findings
+        if f.id == finding_id or f.id.startswith(finding_id) or f.tool_finding_id == finding_id
+    ]
     if not matches:
         typer.echo(f"No finding matched id: {finding_id}", err=True)
         raise typer.Exit(code=1)
+    payload = []
     for f in matches:
         ex = explain_finding(f, config=cfg)
-        typer.echo(json.dumps({"finding": f.model_dump(mode="json"), "priority": ex}, indent=2))
+        payload.append({"finding": f.model_dump(mode="json"), "priority": ex})
+    typer.echo(json.dumps(payload, indent=2))
 
 
 if __name__ == "__main__":
