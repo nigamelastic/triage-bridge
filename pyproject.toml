@@ -38,6 +38,13 @@ dev = [
   "pip-audit>=2.7",
 ]
 
+[project.urls]
+Homepage = "https://github.com/nigamelastic/triage-bridge"
+Repository = "https://github.com/nigamelastic/triage-bridge"
+Issues = "https://github.com/nigamelastic/triage-bridge/issues"
+Security = "https://github.com/nigamelastic/triage-bridge/security/policy"
+Changelog = "https://github.com/nigamelastic/triage-bridge/blob/main/CHANGELOG.md"
+
 [project.scripts]
 triage-bridge = "triage_bridge.cli:app"
 
