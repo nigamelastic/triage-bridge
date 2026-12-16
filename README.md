@@ -84,7 +84,7 @@ Architecture diagram: [triage-bridge pipeline](docs/triage-bridge-architecture.s
 
 ## Documentation
 
-- [Wiki-style docs](docs/wiki/Home.md)
+- [GitHub Wiki](https://github.com/nigamelastic/triage-bridge/wiki)
 - [Getting started](docs/wiki/Getting-Started.md)
 - [How it works](docs/wiki/How-It-Works.md)
 - [Safety and privacy](docs/wiki/Safety-and-Privacy.md)
