@@ -88,6 +88,7 @@ Architecture diagram: [triage-bridge pipeline](docs/triage-bridge-architecture.s
 - [Getting started](docs/wiki/Getting-Started.md)
 - [How it works](docs/wiki/How-It-Works.md)
 - [Safety and privacy](docs/wiki/Safety-and-Privacy.md)
+- [Finding JSON Schema](docs/schema/finding.schema.json) (`schema_version` 1.0)
 
 ## How to contribute
 
