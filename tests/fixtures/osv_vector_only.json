@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "source": {"path": "requirements.txt", "type": "lockfile"},
+      "packages": [
+        {
+          "package": {"name": "example-pkg", "version": "1.0.0", "ecosystem": "PyPI"},
+          "vulnerabilities": [
+            {
+              "id": "OSV-2026-0002",
+              "summary": "Vector-only example.",
+              "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"}],
+              "references": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
