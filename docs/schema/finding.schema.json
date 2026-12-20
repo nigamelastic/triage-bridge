@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "Effort": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Effort",
+      "type": "string"
+    },
+    "Exploitability": {
+      "enum": [
+        "public_exploit",
+        "known",
+        "unknown",
+        "none"
+      ],
+      "title": "Exploitability",
+      "type": "string"
+    },
+    "Remediation": {
+      "additionalProperties": false,
+      "description": "Actionable remediation guidance.",
+      "properties": {
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "effort": {
+          "$ref": "#/$defs/Effort",
+          "default": "medium"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "Remediation",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SeveritySource": {
+      "enum": [
+        "cvss",
+        "tool_label",
+        "mapped",
+        "unscored"
+      ],
+      "title": "SeveritySource",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "new",
+        "unchanged",
+        "fixed",
+        "needs_review"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A normalized security finding (SPEC \u00a75).",
+  "properties": {
+    "id": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Id",
+      "type": "string"
+    },
+    "source_tool": {
+      "minLength": 1,
+      "title": "Source Tool",
+      "type": "string"
+    },
+    "tool_finding_id": {
+      "default": "",
+      "title": "Tool Finding Id",
+      "type": "string"
+    },
+    "target": {
+      "minLength": 1,
+      "title": "Target",
+      "type": "string"
+    },
+    "asset": {
+      "default": "",
+      "title": "Asset",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "category": {
+      "default": "vulnerability",
+      "title": "Category",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "severity_source": {
+      "$ref": "#/$defs/SeveritySource"
+    },
+    "cvss": {
+      "anyOf": [
+        {
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cvss"
+    },
+    "cvss_vector": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cvss Vector"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "exploitability": {
+      "$ref": "#/$defs/Exploitability",
+      "default": "unknown"
+    },
+    "evidence_redacted": {
+      "default": "",
+      "title": "Evidence Redacted",
+      "type": "string"
+    },
+    "plain_meaning": {
+      "minLength": 1,
+      "title": "Plain Meaning",
+      "type": "string"
+    },
+    "remediation": {
+      "$ref": "#/$defs/Remediation"
+    },
+    "first_seen": {
+      "format": "date-time",
+      "title": "First Seen",
+      "type": "string"
+    },
+    "last_seen": {
+      "format": "date-time",
+      "title": "Last Seen",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/Status",
+      "default": "new"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "source_tool",
+    "target",
+    "title",
+    "severity",
+    "severity_source",
+    "confidence",
+    "plain_meaning",
+    "remediation",
+    "first_seen",
+    "last_seen"
+  ],
+  "title": "Finding",
+  "type": "object"
+}
